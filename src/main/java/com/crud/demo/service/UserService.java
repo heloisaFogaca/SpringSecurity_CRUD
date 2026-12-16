@@ -9,6 +9,7 @@ import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import lombok.AllArgsConstructor;
 import org.springframework.beans.BeanUtils;
+import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.springframework.web.multipart.MultipartFile;
 
@@ -36,14 +37,11 @@ public class UserService {
         userRepository.save(user);
     }
 
-    public void updatePassword(Integer id, String password) throws Exception {
-        User user;
-        try {
-            user = userRepository.findById(id).get();
-            userRepository.save(user);
-        } catch (Exception e){
-            throw new Exception("Usuário com id " + id + " não foi encontrado!");
-        }
+    public void updatePassword(Integer id, String password) {
+        User user = findOne(id);
+        // a senha fica no UserDetailsEntity e é guardada criptografada com BCrypt
+        user.getUserDetailsEntity().setPassword(new BCryptPasswordEncoder().encode(password));
+        userRepository.save(user);
     }
 
     public User findOne(Integer id) {
