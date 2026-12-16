@@ -46,6 +46,14 @@ Classes principais: `SecurityConfig`, `FiltroAutenticacao`, `JwtUtil`, `CookieUt
 
 Pré-requisitos: Java 17 e MySQL rodando em `localhost:3306` (usuário e senha `root`, ou ajuste em `application.properties`).
 
+Se você tiver Docker, dá para subir o MySQL com um comando:
+
+```bash
+docker compose up -d
+```
+
+Depois, rode a aplicação:
+
 ```bash
 ./mvnw spring-boot:run
 ```
