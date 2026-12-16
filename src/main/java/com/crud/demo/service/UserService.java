@@ -57,15 +57,10 @@ public class UserService {
         userRepository.deleteById(id);
     }
 
-    public void updateStatus(Integer id, boolean status) throws Exception {
-        User user;
-        try {
-            user = userRepository.findById(id).get();
-            user.setStatus(status);
-            userRepository.save(user);
-        } catch (Exception e){
-            throw new Exception("Usuário com id " + id + " não foi encontrado!");
-        }
+    public void updateStatus(Integer id, boolean status) {
+        User user = findOne(id);
+        user.setStatus(status);
+        userRepository.save(user);
     }
 
     public User save(String user, MultipartFile file) throws IOException {

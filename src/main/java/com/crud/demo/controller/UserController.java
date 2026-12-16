@@ -13,7 +13,6 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.multipart.MultipartFile;
 
-import java.io.IOException;
 import java.util.List;
 
 @RestController
@@ -50,13 +49,13 @@ public class UserController {
     }
 
     @PostMapping("/password/{id}")
-    public void changePassword(@RequestParam Integer id, @RequestParam String password) throws Exception {
+    public void changePassword(@PathVariable Integer id, @RequestParam String password) {
         userService.updatePassword(id, password);
     }
 
     @PostMapping("/status/{id}")
-    public void changeStatus(@RequestParam Integer id, @RequestParam boolean status) throws IOException {
-
+    public void changeStatus(@PathVariable Integer id, @RequestParam boolean status) {
+        userService.updateStatus(id, status);
     }
 
     @PostMapping("/cadastrar")
