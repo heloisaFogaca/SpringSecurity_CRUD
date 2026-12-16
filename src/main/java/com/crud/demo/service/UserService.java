@@ -1,5 +1,6 @@
 package com.crud.demo.service;
 
+import com.crud.demo.exception.RecursoNaoEncontradoException;
 import com.crud.demo.model.dto.UserDTO;
 import com.crud.demo.model.dto.UserEditDTO;
 import com.crud.demo.model.entity.User;
@@ -46,7 +47,8 @@ public class UserService {
     }
 
     public User findOne(Integer id) {
-       return userRepository.findById(id).get();
+        return userRepository.findById(id)
+                .orElseThrow(() -> new RecursoNaoEncontradoException("Usuário com id " + id + " não foi encontrado!"));
     }
 
     public List<User> findAll() {
