@@ -36,10 +36,10 @@ Classes principais: `SecurityConfig`, `FiltroAutenticacao`, `JwtUtil`, `CookieUt
 | `POST` | `/user` | Cria usuário |
 | `PUT` | `/user` | Edita usuário |
 | `GET` | `/user` | Lista usuários |
-| `GET` | `/user/{id}` | Busca usuário |
+| `GET` | `/user/{id}` | Busca usuário (404 se não existir) |
 | `DELETE` | `/user/{id}` | Exclui usuário |
-| `POST` | `/user/password/{id}` | Altera a senha |
-| `POST` | `/user/status/{id}` | Ativa ou desativa o usuário |
+| `POST` | `/user/password/{id}?password=` | Altera a senha (guardada com BCrypt) |
+| `POST` | `/user/status/{id}?status=` | Ativa ou desativa o usuário |
 | `POST` | `/user/cadastrar` | Atualiza usuário enviando um arquivo (multipart) |
 
 ## Como rodar
